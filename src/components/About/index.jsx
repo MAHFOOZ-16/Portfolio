@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 import { Shield, Target, Code, Download, GraduationCap } from 'lucide-react';
 import portfolioData from '../../data/portfolio_content.json';
@@ -7,7 +7,9 @@ import './About.css';
 export default function About() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const { personal, education, skills } = portfolioData;
+  const reduceMotion = useReducedMotion();
+  const visible = isInView || reduceMotion;
+  const { personal, experience, skills } = portfolioData;
 
   const highlights = [
     {
@@ -48,14 +50,14 @@ export default function About() {
           ref={ref}
           className="about-grid"
           initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+          animate={visible ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.6 }}
         >
           {/* Terminal Side */}
           <motion.div
             className="terminal-wrapper"
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
+            initial={reduceMotion ? false : { opacity: 0, x: -32 }}
+            animate={visible ? { opacity: 1, x: 0 } : { opacity: 0, x: -32 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <div className="terminal-window">
@@ -95,10 +97,10 @@ export default function About() {
               <motion.div
                 className="exp-badge"
                 initial={{ opacity: 0, scale: 0.8 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+                animate={visible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
                 transition={{ delay: 0.6 }}
               >
-                <span className="exp-number">4+</span>
+                <span className="exp-number">{experience.length}</span>
                 <span className="exp-label">Industry<br />Internships & Theses</span>
               </motion.div>
             </div>
@@ -107,8 +109,8 @@ export default function About() {
           {/* Content Side */}
           <motion.div
             className="about-content"
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
+            initial={reduceMotion ? false : { opacity: 0, x: 32 }}
+            animate={visible ? { opacity: 1, x: 0 } : { opacity: 0, x: 32 }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
             <div className="section-header">
@@ -124,23 +126,23 @@ export default function About() {
             <motion.div
               className="bio-floating-card"
               initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+              animate={visible ? { opacity: 1 } : { opacity: 0 }}
               transition={{ delay: 0.5 }}
             >
               <p className="bio-text">
-                I am {personal.name}, currently pursuing my Master's at Blekinge Institute of Technology, Sweden. My expertise bridges the gap between Advanced Artificial Intelligence models and resilient Cyber Security infrastructures. Having worked with organizations like Volvo CE and PwC, I develop solutions that are not only highly intelligent but verifiably secure.
+                I am {personal.name}, an MSc Computer Science graduate from Blekinge Institute of Technology, Sweden. My work spans artificial intelligence, cybersecurity and software engineering. At Viti Science and Indian Servers, I have developed AI workflows, software prototypes and testing methods. My master's thesis, supervised in collaboration with Volvo CE, focused on applying AI to equipment maintenance.
               </p>
             </motion.div>
 
             {/* Highlights Grid */}
             <div className="highlights-grid">
-              {highlights.map((item, index) => (
+              {highlights.map((item) => (
                 <motion.div
                   key={item.title}
                   className={`highlight-card highlight-${item.color}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                  transition={{ delay: 0.4 + index * 0.1 }}
+                  initial={false}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={{ y: -5, scale: 1.02 }}
                 >
                   <div className="highlight-icon-wrapper">

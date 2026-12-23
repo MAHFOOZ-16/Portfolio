@@ -25,7 +25,7 @@
 /* ── Jelly Canvas ── */
 .jelly-slider-canvas {
     opacity: 1;
-    transition: opacity 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+    transition: opacity 0.4s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .jelly-slider-canvas.jelly-fading {
@@ -41,9 +41,8 @@
 .intro-content-layer {
     position: absolute;
     inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     z-index: 20;
     padding: 0 5vw;
     pointer-events: none;
@@ -55,6 +54,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
+    grid-area: 1 / 1;
     gap: 15px;
     max-width: 90vw;
     width: 100%;
@@ -79,6 +79,7 @@
     letter-spacing: 0.02em;
     font-family: var(--font-heading);
     opacity: 0.9;
+    text-wrap: balance;
 }
 
 /* ── Welcome — larger, bolder, full opacity ── */

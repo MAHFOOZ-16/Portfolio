@@ -127,12 +127,16 @@
   font-weight: 700;
   margin-bottom: 8px;
   letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .card-company {
   color: var(--text-muted);
   font-size: 0.95rem;
   margin-bottom: 20px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 .card-bullets {
@@ -148,6 +152,8 @@
   font-size: 0.9rem;
   color: #ccc;
   line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 .card-bullets li::before {
@@ -257,5 +263,12 @@
 
   .mobile-exp-card .card-bullets li {
     font-size: 0.78rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .experience-mobile .mobile-cards-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 920px;
   }
 }

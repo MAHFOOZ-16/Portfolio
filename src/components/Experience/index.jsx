@@ -1,13 +1,13 @@
-import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useInView, useReducedMotion } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-import { Briefcase, Calendar, Shield, Code, Target } from 'lucide-react';
+import { Briefcase, Calendar, Shield, Code, Target, Brain } from 'lucide-react';
 import portfolioData from '../../data/portfolio_content.json';
 import './Experience.css';
 
 const SPACING_FACTOR = 3.0;
 
-const iconsList = [Briefcase, Shield, Target, Code, Shield];
-const colorsList = ['#ffaa00', '#00ff88', '#00d4ff', '#bd00ff', '#ff6b6b'];
+const iconsList = [Brain, Shield, Briefcase, Target, Shield, Code];
+const colorsList = ['#ffaa00', '#00ff88', '#00d4ff', '#bd00ff', '#ff6b6b', '#64b5f6'];
 
 const useIsMobile = () => {
     const [mobile, setMobile] = useState(
@@ -23,7 +23,6 @@ const useIsMobile = () => {
 
 // Desktop wave card with scroll-driven animation
 const WaveCard = ({ exp, index, totalItems, scrollYProgress }) => {
-    const Icon = iconsList[index % iconsList.length];
     const color = colorsList[index % colorsList.length];
     const lastIndex = totalItems - 1;
     const totalTravelDistance = lastIndex * SPACING_FACTOR;
@@ -83,10 +82,9 @@ const WaveCard = ({ exp, index, totalItems, scrollYProgress }) => {
 };
 
 // Mobile card with simple reveal animation
-const MobileCard = ({ exp, index }) => {
+const MobileCard = ({ exp, index, reduceMotion }) => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-50px" });
-    const Icon = iconsList[index % iconsList.length];
     const color = colorsList[index % colorsList.length];
 
     return (
@@ -94,9 +92,9 @@ const MobileCard = ({ exp, index }) => {
             ref={ref}
             className="mobile-exp-card"
             style={{ borderColor: color, boxShadow: `0 10px 30px rgba(0,0,0,0.4), 0 0 20px ${color}15` }}
-            initial={{ opacity: 0, y: 40 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            animate={isInView || reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ duration: reduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
             <CardContent exp={exp} index={index} color={color} />
         </motion.div>
@@ -131,6 +129,7 @@ export default function Experience() {
     const containerRef = useRef(null);
     const { experience } = portfolioData;
     const isMobile = useIsMobile();
+    const reduceMotion = useReducedMotion();
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -144,7 +143,7 @@ export default function Experience() {
         mass: 0.2
     });
 
-    if (isMobile) {
+    if (isMobile || reduceMotion) {
         return (
             <section id="experience" className="experience-mobile" ref={containerRef}>
                 <div className="section-header mobile-exp-header">
@@ -153,7 +152,7 @@ export default function Experience() {
                 </div>
                 <div className="mobile-cards-stack">
                     {experience.map((exp, index) => (
-                        <MobileCard key={index} exp={exp} index={index} />
+                        <MobileCard key={exp.company} exp={exp} index={index} reduceMotion={reduceMotion} />
                     ))}
                 </div>
             </section>
@@ -161,7 +160,7 @@ export default function Experience() {
     }
 
     return (
-        <section id="experience" className="experience-wrapper" ref={containerRef}>
+        <section id="experience" className="experience-wrapper" style={{ height: `${Math.max(400, 100 + (experience.length - 1) * 85)}vh` }} ref={containerRef}>
             <div className="sticky-container">
                 <div className="section-header fixed-header">
                     <span className="section-tag"><Briefcase size={18}/> Career Path</span>
@@ -171,7 +170,7 @@ export default function Experience() {
                 <div className="wave-container">
                     {experience.map((exp, index) => (
                         <WaveCard
-                            key={index}
+                            key={exp.company}
                             exp={exp}
                             index={index}
                             totalItems={experience.length}

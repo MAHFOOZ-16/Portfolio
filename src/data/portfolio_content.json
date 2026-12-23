@@ -3,7 +3,7 @@
     "name": "AHMED MAHFOOZ ALI KHAN",
     "phone": "+46 762467093",
     "email": "ahmedmahfooz2me@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/ahmed-mahfooz-ali-khan-740ab4257/",
+    "linkedin": "https://www.linkedin.com/in/ahmed-mahfooz-ali-khan/",
     "github": "https://github.com/MAHFOOZ-16",
     "description": "Ambitious, Calm, Creative",
     "personality": "Ambivert",
@@ -127,13 +127,33 @@
   ],
   "experience": [
     {
+      "title": "Generative AI Intern",
+      "company": "Viti Science",
+      "location": "Sweden",
+      "period": "September 2026 -- Present",
+      "bullets": [
+        "Developed retrieval-augmented AI workflows and automated tests to validate source traceability for healthcare research.",
+        "Built an analytical dashboard for business users and evaluated improvements to clinical curve digitization."
+      ]
+    },
+    {
+      "title": "AI & Cyber Security Intern",
+      "company": "Indian Servers",
+      "location": "Remote, India",
+      "period": "March 2026 -- June 2026",
+      "bullets": [
+        "Developed NeuroDesk, a YOLOv8-based brain tumour detection prototype, alongside a 3D healthcare appointment service.",
+        "Performed software and cybersecurity testing to identify issues and improve application reliability."
+      ]
+    },
+    {
       "title": "Artificial Intelligence Master Thesis",
       "company": "Volvo Construction Equipment",
       "location": "Gothenburg, Sweden",
       "period": "December 2024 -- June 2025",
       "bullets": [
         "Spearheaded a cutting edge research initiative under the SUGAR program in partnership with BTH and Volvo CE, focusing on leveraging AI methodologies.",
-        "Devised an AI-driven service and business model that cut downtime by 20% and improved on site asset integration; built a RAG prototype with PostgreSQL.",
+        "Developed a documentation-grounded RAG troubleshooting prototype that answered 18 of 20 representative maintenance questions correctly.",
         "Presented project advancements during an international summit in S\u00e3o Paulo, Brazil.",
         "Showcased final deliverables at Silicon Valley, USA."
       ]

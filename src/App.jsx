@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, Navigate, useParams } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 
 
 import Lenis from 'lenis';
@@ -21,13 +21,13 @@ import ProjectDetail from './components/ProjectDetail';
 const ScrollHandler = ({ isReady }) => {
   const { pathname, hash, search } = useLocation();
   const hasScrolledRef = useRef(false);
+  const isHomeRoute = pathname === '/' || pathname === '/projects' || (pathname.startsWith('/projects/') && pathname.split('/').length === 3);
 
   useEffect(() => {
-    // Only initialize Lenis for the main landing pages
+    // Keep one Lenis instance for the main landing page and its project filters.
     let lenis;
-    const isHomeRoute = pathname === '/' || pathname === '/projects' || (pathname.startsWith('/projects/') && pathname.split('/').length === 3);
-
-    if (isHomeRoute) {
+    let rafId;
+    if (isHomeRoute && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -44,26 +44,28 @@ const ScrollHandler = ({ isReady }) => {
 
       function raf(time) {
         lenis.raf(time);
-        requestAnimationFrame(raf);
+        rafId = requestAnimationFrame(raf);
       }
 
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     } else {
-      // For detail pages, standard scroll is fine, but we must scroll to top
+      // Detail routes use native scrolling and the landing page can restore its target on return.
+      if (!isHomeRoute) hasScrolledRef.current = false;
       window.scrollTo(0, 0);
     }
 
     return () => {
+      if (rafId !== undefined) cancelAnimationFrame(rafId);
       if (lenis) {
         lenis.destroy();
-        window.lenis = null;
+        if (window.lenis === lenis) window.lenis = null;
       }
     };
-  }, [pathname]);
+  }, [isHomeRoute]);
 
   // Handle hash scrolling when the hash changes OR when the app becomes ready
   useEffect(() => {
-    if (!isReady || !window.lenis) return;
+    if (!isReady || !isHomeRoute) return;
 
     // Use explicit hash, or infer hash if we are on a projects route
     const isProjectsRoute = pathname === '/projects' || (pathname.startsWith('/projects/') && pathname.split('/').length === 3);
@@ -75,18 +77,20 @@ const ScrollHandler = ({ isReady }) => {
         return; 
       }
 
-      setTimeout(() => {
-        const element = document.querySelector(targetHash);
+      const timer = setTimeout(() => {
+        const element = document.getElementById(targetHash.slice(1));
         if (element) {
-          window.lenis.scrollTo(element, { offset: 0, duration: 1.5 });
+          if (window.lenis) window.lenis.scrollTo(element, { offset: 0, duration: 1.5 });
+          else element.scrollIntoView({ behavior: 'instant' });
           hasScrolledRef.current = true;
         }
-      }, 600); // 600ms gives enough time for DOM & animations to settle
+      }, 600); // Give DOM & animations time to settle
+      return () => clearTimeout(timer);
     } else if (pathname === '/' && !hasScrolledRef.current) {
       window.scrollTo(0, 0);
       hasScrolledRef.current = true;
     }
-  }, [hash, search, isReady, pathname]);
+  }, [hash, search, isReady, pathname, isHomeRoute]);
 
   // Track page views on route, hash, and search param changes
   useEffect(() => {

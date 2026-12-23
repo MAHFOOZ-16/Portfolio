@@ -1,11 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Code2, Globe } from 'lucide-react';
 import { ErrorBoundary } from 'react-error-boundary';
 import portfolioData from '../../data/portfolio_content.json';
-import ComputersCanvas from '../canvas/ComputersCanvas';
 import './Projects.css';
+
+const ComputersCanvas = lazy(() => import('../canvas/ComputersCanvas'));
 
 const ProjectCard = ({ project }) => {
   const categorySlug = project.category 
@@ -126,7 +127,26 @@ const ProjectCard = ({ project }) => {
 export default function Projects() {
   const { projects } = portfolioData;
   const [activeCategory, setActiveCategory] = useState('All');
+  const canvasContainerRef = useRef(null);
+  const [showCanvas, setShowCanvas] = useState(false);
   const { category: routeCategory } = useParams();
+
+  useEffect(() => {
+    const element = canvasContainerRef.current;
+    if (!element || showCanvas) return;
+    if (!('IntersectionObserver' in window)) {
+      setShowCanvas(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setShowCanvas(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '500px' });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [showCanvas]);
 
   const uniqueCategories = [...new Set(projects.map(p => p.category).filter(Boolean))];
 
@@ -176,6 +196,7 @@ export default function Projects() {
 
         {/* 3D Computer Model Container */}
         <motion.div 
+          ref={canvasContainerRef}
           className="computer-canvas-container"
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -183,7 +204,11 @@ export default function Projects() {
           transition={{ duration: 0.8 }}
         >
           <ErrorBoundary fallback={<div className="text-center text-white p-10 border border-red-500 rounded">Failed to load 3D Computer Model. WebGL Context may be lost.</div>}>
-            <ComputersCanvas />
+            {showCanvas && (
+              <Suspense fallback={<div className="text-center">Loading 3D Model...</div>}>
+                <ComputersCanvas />
+              </Suspense>
+            )}
           </ErrorBoundary>
         </motion.div>
 

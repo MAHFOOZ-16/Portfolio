@@ -303,7 +303,7 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .highlight-card h3 {
@@ -376,7 +376,7 @@
   box-shadow:
     0 0 20px rgba(0, 212, 255, 0.1),
     0 4px 20px rgba(0, 0, 0, 0.3);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   cursor: pointer;
 }
 
@@ -386,12 +386,10 @@
   box-shadow:
     0 0 30px rgba(0, 212, 255, 0.2),
     0 6px 25px rgba(0, 0, 0, 0.4);
-  transform: translateY(-2px);
   color: #fff;
 }
 
 .about-resume-btn:active {
-  transform: translateY(0);
 }
 
 @media (max-width: 768px) {

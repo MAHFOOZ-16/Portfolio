@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { motion, useInView, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useInView, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { Trophy, Award, Medal, Shield, Brain, Code, FileText, Users, Star, Presentation } from 'lucide-react';
 import portfolioData from '../../data/portfolio_content.json';
 import './Achievements.css';
@@ -50,6 +50,7 @@ const GlassCard = ({ item, index, color }) => {
   const inViewRef = useRef(null);
   const isInView = useInView(inViewRef, { once: true, margin: '-40px' });
   const Icon = ICON_MAP[item.icon] || Award;
+  const reduceMotion = useReducedMotion();
 
   const handleMouseMove = useCallback((e) => {
     const card = cardRef.current;
@@ -77,9 +78,9 @@ const GlassCard = ({ item, index, color }) => {
   return (
     <motion.div
       ref={inViewRef}
-      initial={{ opacity: 0, y: 60, scale: 0.9, filter: 'blur(8px)' }}
-      animate={isInView ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' } : {}}
-      transition={{ duration: 0.6, delay: index * 0.15, ease: [0.25, 0.8, 0.25, 1] }}
+      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+      animate={isInView || reduceMotion ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : Math.min(index * 0.045, 0.14), ease: [0.22, 1, 0.36, 1] }}
     >
       <div
         ref={cardRef}
@@ -192,12 +193,7 @@ export default function Achievements() {
   const headerRef = useRef(null);
   const isHeaderInView = useInView(headerRef, { once: true, margin: '-80px' });
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [30, -30]);
+  const reduceMotion = useReducedMotion();
 
   const activeData = portfolioData[activeCategory] || [];
   const activeMeta = CATEGORIES.find((c) => c.key === activeCategory);
@@ -212,9 +208,9 @@ export default function Achievements() {
         <motion.div
           ref={headerRef}
           className="section-header text-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+          animate={isHeaderInView || reduceMotion ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="section-tag justify-center">
             <Trophy size={18} /> Trophy Shelf
@@ -228,15 +224,15 @@ export default function Achievements() {
         <TabPill categories={CATEGORIES} active={activeCategory} onChange={setActiveCategory} />
 
         {/* Glass Card Grid */}
-        <motion.div style={{ y: parallaxY }}>
+        <div>
           <AnimatePresence mode="wait">
             <motion.div
               key={activeCategory}
               className="trophy-grid"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -30 }}
-              transition={{ duration: 0.4, ease: [0.25, 0.8, 0.25, 1] }}
+              initial={false}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.18 }}
             >
               {activeData.map((item, index) => (
                 <GlassCard
@@ -249,7 +245,7 @@ export default function Achievements() {
               ))}
             </motion.div>
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         <ShelfLine />
       </div>
