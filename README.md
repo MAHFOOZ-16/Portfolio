@@ -1,16 +1,42 @@
-# React + Vite
+# Ahmed Mahfooz Ali Khan | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal portfolio brings together my software engineering experience, research, projects, and achievements. I built it to make it easier to explore my work in AI, cybersecurity, and full-stack development.
 
-Currently, two official plugins are available:
+**Website:** [ahmedmahfoozalikhan.me](https://www.ahmedmahfoozalikhan.me/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's in this repository
 
-## React Compiler
+- A React interface with dedicated sections for experience, projects, achievements, and technical skills.
+- Project detail pages with category-based navigation via React Router.
+- Interactive visual components using Three.js, React Three Fiber, GSAP, and scroll-based animation.
+- A portfolio chatbot interface and API route; the API requires its own server-side configuration.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+React, Vite, JavaScript, React Router, Three.js, React Three Fiber, GSAP, Framer Motion, Lenis.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local development
+
+```bash
+npm ci
+npm run dev
+```
+
+To build and preview the frontend:
+
+```bash
+npm run build
+npm run preview
+```
+
+The Vite frontend can run locally; server-side features may need separate configuration. Keep any API credentials on the server.
+
+## About me
+
+MSc in Computer Science, Blekinge Institute of Technology, Sweden.
+
+[LinkedIn](https://www.linkedin.com/in/ahmed-mahfooz-ali-khan/) · [GitHub](https://github.com/MAHFOOZ-16)
+
+## License
+
+See [LICENSE](LICENSE).
