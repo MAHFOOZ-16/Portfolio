@@ -159,18 +159,6 @@
       ]
     },
     {
-      "title": "Artificial Intelligence Internship",
-      "company": "Price Waterhouse Coopers International Limited (PwC)",
-      "location": "Zurich, Switzerland",
-      "period": "July 2024 -- September 2024",
-      "bullets": [
-        "Completed a job simulation involving 25% data analysis and modelling for the Artificial Intelligence team.",
-        "Built Python classification models, improving data driven decision accuracy by 30% using GenAI technology.",
-        "Analyzed 60% data for adverse effects, compared medications and contributed to a client data strategy.",
-        "Refined data processes through advanced feature engineering and robust statistical analyses."
-      ]
-    },
-    {
       "title": "Cyber Security Internship",
       "company": "Entersoft Labs",
       "location": "Hyderabad, India",
@@ -505,6 +493,12 @@
     }
   ],
   "certifications": [
+    {
+      "title": "PwC Switzerland Digital Intelligence Job Simulation",
+      "issuer": "Forage · September 2024",
+      "description": "Completed a virtual job simulation covering data analysis and Python classification modelling.",
+      "icon": "brain"
+    },
     {
       "title": "Certified Ethical Hacker (CEH)",
       "issuer": "EC-Council",
