@@ -119,10 +119,11 @@
       "period": "January 2024 -- February 2026"
     },
     {
-      "institution": "Jawaharlal Nehru Technological University",
+      "institution": "Jawaharlal Nehru Technological University Hyderabad",
       "location": "Hyderabad, India",
-      "degree": "Bachelor\u2019s Degree in Computer Science Engineering",
-      "period": "December 2020 -- December 2023"
+      "degree": "B.Tech in Computer Science & Engineering",
+      "period": "Final examination: January 2026",
+      "description": "First Class; five-year integrated double degree programme in collaboration with Blekinge Institute of Technology."
     }
   ],
   "experience": [
@@ -225,7 +226,7 @@
       "tech": "Knowledge Distillation, Keras, CNN, Model Compression",
       "slug": "knowledge-distillation",
       "period": "August 2025 -- September 2025",
-      "description": "Devised a teacher-student knowledge distillation strategy in TensorFlow, compressing model size by 12% without compromising predictive accuracy. Formulated optimal temperature scaling and distillation loss-weighting, driving a 15% reduction in inference latency.",
+      "description": "Implemented teacher-student knowledge distillation in TensorFlow/Keras on CIFAR-10. In the original five-epoch experiment, the student achieved 50.58% test accuracy and the teacher 48.64%; without a matched undistilled student, this did not establish a distillation benefit.",
       "category": "AI/ML",
       "reportUrl": "/projects/pdfs/knowledge-distillation.pdf"
     },
@@ -244,7 +245,7 @@
       "tech": "Scipy, Xgboost",
       "slug": "gravity-anomaly-prediction",
       "period": "March 2025 -- May 2025",
-      "description": "Tested 13 machine learning models, including KNN, Random Forest, neural networks, and graph-based techniques. Established that nonlinear models surpassed linear ones by over 20% in performance. Recorded an R² of 99.7% and a MAE of 1.09 mGal with the Hybrid KNN+RF model.",
+      "description": "Compared 13 machine learning model implementations for gravity anomaly prediction. A saved random forest experiment on a 20% held-out split recorded MAE 4.878 mGal and RMSE 12.400 mGal; this was a project evaluation, not external validation.",
       "category": "AI/ML"
     },
     {
@@ -527,13 +528,13 @@
       "icon": "award"
     },
     {
-      "title": "Research Paper on Medical Imaging Security",
-      "description": "Authored a research paper titled 'A Steganographic Approach for Medical Imaging', enhancing image quality and security.",
+      "title": "Research Manuscript on Medical Imaging Security",
+      "description": "Authored the research manuscript 'A Steganographic Approach for Medical Imaging', under peer review.",
       "icon": "file"
     },
     {
-      "title": "Research Paper on AI Construction Optimization",
-      "description": "Published 'AI-driven Optimization Framework for Construction Site Ecosystems', exploring predictive analytics and real-time decision making.",
+      "title": "MSc Thesis on AI Construction Optimization",
+      "description": "Publicly available MSc thesis 'AI-driven Optimization Framework for Construction Site Ecosystems', exploring predictive analytics and decision support.",
       "icon": "file"
     }
   ],

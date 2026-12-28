@@ -35,8 +35,9 @@ export default function About() {
       title: 'Education',
       description: (
         <>
-          M.Sc. CS Graduate • BTH Sweden<br/>
-          B.Tech. CSE Graduate • JNTUH India
+          M.Sc. Computer Science • BTH, February 2026<br/>
+          B.Tech. CSE • JNTUH, final exam January 2026<br/>
+          <small>Integrated double degree programme</small>
         </>
       ),
       color: 'danger'
